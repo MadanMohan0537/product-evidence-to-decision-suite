@@ -79,6 +79,7 @@ on:
       - 'roadmap_review_disposition/**'
       - 'roadmap_review_brief/**'
       - 'roadmap_review_export/**'
+      - 'roadmap_brief_integrity/**'
   pull_request:
     paths:
       - 'experiment-data-quality-auditor/**'
@@ -158,6 +159,7 @@ on:
       - 'roadmap_review_disposition/**'
       - 'roadmap_review_brief/**'
       - 'roadmap_review_export/**'
+      - 'roadmap_brief_integrity/**'
 permissions:
   contents: read
 jobs:
