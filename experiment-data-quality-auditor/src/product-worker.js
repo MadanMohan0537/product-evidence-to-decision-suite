@@ -23,6 +23,7 @@ import {assessReviewDispositions} from '../../roadmap_review_disposition/src/dis
 import {buildReviewBrief} from '../../roadmap_review_brief/src/brief.js';
 import {exportReviewBrief} from '../../roadmap_review_export/src/export.js';
 import {fingerprintBrief} from '../../roadmap_brief_integrity/src/integrity.js';
+import {verifySavedBrief} from '../../roadmap_brief_verifier/src/verifier.js';
 import {buildLearningMemory, searchLearningMemory} from '../../product_learning_memory/src/memory.js';
 import {calibrateRuns} from '../../decision_calibration_engine/src/calibration.js';
 import {assessEvidenceIntegrity} from '../../evidence_integrity_monitor/src/integrity.js';
@@ -414,6 +415,7 @@ export default {
           review: input.recalibrationBaselineDriftReview,
         }));
       }
+      if (url.pathname === '/api/review-brief-verify' && request.method === 'POST') return json(await verifySavedBrief(await body(request)));
       if (['/api/prevention-evidence-compare', '/api/prevention-triage', '/api/prevention-ownership', '/api/prevention-handoff', '/api/handoff-escalation', '/api/escalation-responses'].includes(url.pathname) && request.method === 'POST') {
         const {previous, latest, limit, assignments, handoff, routes, responseMonitoring, reviewAssignments, reviewDecisions} = await body(request);
         const comparison = await comparePreventionEvidence(previous, latest);
