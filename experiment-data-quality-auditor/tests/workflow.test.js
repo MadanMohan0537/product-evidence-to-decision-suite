@@ -498,6 +498,11 @@ test('HTTP complete lifecycle persists learning and survives reopening the store
   assert.equal(responseReport.reviewBrief.counts.pending, 1);
   assert.equal(responseReport.reviewBriefExport.mediaType, 'text/markdown');
   assert.match(responseReport.reviewBriefIntegrity.digest, /^[a-f0-9]{64}$/);
+  const savedBrief = {content:responseReport.reviewBriefExport.content,expectedDigest:responseReport.reviewBriefIntegrity.digest};
+  const verifiedBrief = await worker.fetch(req('/api/review-brief-verify',savedBrief),env);
+  assert.equal(verifiedBrief.status,200);
+  assert.equal((await verifiedBrief.json()).status,'content_matches');
+  assert.equal((await worker.fetch(req('/api/review-brief-verify',savedBrief,'bad'),env)).status,401);
   assert.match(responseReport.reviewBriefExport.content, /archive\\-availability/);
   assert.equal(responseReport.reviewBrief.agenda[0].controlId, 'archive-availability');
   responseInput.reviewAssignments = [{controlId:'archive-availability',owner:'Reviewer',ticket:'REVIEW-73'}];

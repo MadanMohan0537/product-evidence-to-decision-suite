@@ -10,6 +10,12 @@
   <header><a href="/" class="brand">ProdMind <span>Evidence to decisions</span></a><span class="badge">Single-team workspace</span></header>
   <main>
     <section class="panel">
+      <h2>Project 78: Verify saved brief</h2>
+      <p>Compare exact content with an independently retained checksum. This does not prove origin or approval.</p>
+      <form id="saved-brief-verify"><label>Verification JSON <input name="file" type="file" accept=".json,application/json" required></label><button>Compare saved copy</button></form>
+      <pre id="saved-brief-result" aria-live="polite"></pre>
+    </section>
+    <section class="panel">
       <h2>Project 68: Monitor escalation responses</h2>
       <p>Check manually recorded send and response receipts. A reply is not proof of resolution. Nothing is sent automatically.</p>
       <form id="escalation-responses"><label>Response monitoring JSON <input name="file" type="file" accept=".json,application/json" required></label><button>Check responses</button></form>
