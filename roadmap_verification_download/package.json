@@ -1,0 +1,1 @@
+{"name":"prodmind-verification-download","private":true,"type":"module","scripts":{"test":"node --test"}}
