@@ -119,15 +119,31 @@ $('#saved-brief-verify').onsubmit = event => {
     output.textContent = JSON.stringify(await api('/api/review-brief-verify', JSON.parse(await file.text())), null, 2);
   });
 };
+let verificationDownloadUrl;
+const clearVerificationDownload = () => {
+  if (verificationDownloadUrl) URL.revokeObjectURL(verificationDownloadUrl);
+  verificationDownloadUrl = undefined;
+  $('#verification-download')?.remove();
+};
+window.addEventListener('pagehide', clearVerificationDownload);
 $('#escalation-responses').onsubmit = event => {
   event.preventDefault();
   const file = event.currentTarget.elements.file.files[0];
   const output = $('#escalation-responses-result');
+  clearVerificationDownload();
   output.textContent = '';
   action(async () => {
     if (!file || file.size > 2_000_000) throw new Error('Choose a JSON file under 2 MB.');
     const result = await api('/api/escalation-responses', JSON.parse(await file.text()));
     output.textContent = JSON.stringify(result, null, 2);
+    const download = result.reviewVerificationDownload;
+    verificationDownloadUrl = URL.createObjectURL(new Blob([download.content], {type:'application/json'}));
+    const link = document.createElement('a');
+    link.id = 'verification-download';
+    link.href = verificationDownloadUrl;
+    link.download = 'saved-brief-verification.json';
+    link.textContent = 'Download verification JSON';
+    output.after(link);
   });
 };
 $('#handoff-escalation').onsubmit = event => {

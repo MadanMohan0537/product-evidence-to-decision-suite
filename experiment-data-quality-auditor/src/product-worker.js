@@ -24,6 +24,7 @@ import {buildReviewBrief} from '../../roadmap_review_brief/src/brief.js';
 import {exportReviewBrief} from '../../roadmap_review_export/src/export.js';
 import {fingerprintBrief} from '../../roadmap_brief_integrity/src/integrity.js';
 import {verifySavedBrief} from '../../roadmap_brief_verifier/src/verifier.js';
+import {prepareVerificationDownload} from '../../roadmap_verification_download/src/download.js';
 import {buildLearningMemory, searchLearningMemory} from '../../product_learning_memory/src/memory.js';
 import {calibrateRuns} from '../../decision_calibration_engine/src/calibration.js';
 import {assessEvidenceIntegrity} from '../../evidence_integrity_monitor/src/integrity.js';
@@ -434,7 +435,8 @@ export default {
               reviewResponsibilities, reviewLoad:summarizeReviewLoad(reviewResponsibilities),
               reviewTrackingAudit:auditReviewTickets(reviewResponsibilities),
               reviewDispositions, reviewBrief, reviewBriefExport,
-              reviewBriefIntegrity:await fingerprintBrief(reviewBriefExport)});
+              reviewBriefIntegrity:await fingerprintBrief(reviewBriefExport),
+              reviewVerificationDownload:await prepareVerificationDownload(reviewBriefExport)});
           }
           return json(url.pathname === '/api/handoff-escalation' ? planEscalation(assessed, routes) : assessed);
         }

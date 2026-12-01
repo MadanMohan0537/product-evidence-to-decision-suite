@@ -498,6 +498,7 @@ test('HTTP complete lifecycle persists learning and survives reopening the store
   assert.equal(responseReport.reviewBrief.counts.pending, 1);
   assert.equal(responseReport.reviewBriefExport.mediaType, 'text/markdown');
   assert.match(responseReport.reviewBriefIntegrity.digest, /^[a-f0-9]{64}$/);
+  assert.equal(responseReport.reviewVerificationDownload.filename, 'saved-brief-verification.json');
   const savedBrief = {content:responseReport.reviewBriefExport.content,expectedDigest:responseReport.reviewBriefIntegrity.digest};
   const verifiedBrief = await worker.fetch(req('/api/review-brief-verify',savedBrief),env);
   assert.equal(verifiedBrief.status,200);
