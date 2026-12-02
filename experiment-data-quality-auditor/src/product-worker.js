@@ -24,6 +24,7 @@ import {buildReviewBrief} from '../../roadmap_review_brief/src/brief.js';
 import {exportReviewBrief} from '../../roadmap_review_export/src/export.js';
 import {fingerprintBrief} from '../../roadmap_brief_integrity/src/integrity.js';
 import {verifySavedBrief} from '../../roadmap_brief_verifier/src/verifier.js';
+import {compareTrustedBrief} from '../../roadmap_trusted_comparison/src/compare.js';
 import {prepareVerificationDownload} from '../../roadmap_verification_download/src/download.js';
 import {buildLearningMemory, searchLearningMemory} from '../../product_learning_memory/src/memory.js';
 import {calibrateRuns} from '../../decision_calibration_engine/src/calibration.js';
@@ -417,6 +418,7 @@ export default {
         }));
       }
       if (url.pathname === '/api/review-brief-verify' && request.method === 'POST') return json(await verifySavedBrief(await body(request)));
+      if (url.pathname === '/api/brief-trusted-compare' && request.method === 'POST') return json(await compareTrustedBrief(await body(request)));
       if (['/api/prevention-evidence-compare', '/api/prevention-triage', '/api/prevention-ownership', '/api/prevention-handoff', '/api/handoff-escalation', '/api/escalation-responses'].includes(url.pathname) && request.method === 'POST') {
         const {previous, latest, limit, assignments, handoff, routes, responseMonitoring, reviewAssignments, reviewDecisions} = await body(request);
         const comparison = await comparePreventionEvidence(previous, latest);

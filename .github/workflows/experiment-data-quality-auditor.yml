@@ -82,6 +82,7 @@ on:
       - 'roadmap_brief_integrity/**'
       - 'roadmap_brief_verifier/**'
       - 'roadmap_verification_download/**'
+      - 'roadmap_trusted_comparison/**'
   pull_request:
     paths:
       - 'experiment-data-quality-auditor/**'
@@ -164,6 +165,7 @@ on:
       - 'roadmap_brief_integrity/**'
       - 'roadmap_brief_verifier/**'
       - 'roadmap_verification_download/**'
+      - 'roadmap_trusted_comparison/**'
 permissions:
   contents: read
 jobs:
