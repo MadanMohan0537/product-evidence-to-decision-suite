@@ -26,6 +26,7 @@ modules.push('roadmap_review_export');
 modules.push('roadmap_brief_integrity');
 modules.push('roadmap_brief_verifier');
 modules.push('roadmap_verification_download');
+modules.push('roadmap_trusted_comparison');
 const testFiles=directory=>readdirSync(directory,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?testFiles(`${directory}/${entry.name}`):(entry.name.endsWith('.test.js')?[`${directory}/${entry.name}`]:[]));
 let failed=false;
 for(const name of modules){

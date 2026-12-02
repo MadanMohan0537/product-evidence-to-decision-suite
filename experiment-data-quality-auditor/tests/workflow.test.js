@@ -503,6 +503,9 @@ test('HTTP complete lifecycle persists learning and survives reopening the store
   const verifiedBrief = await worker.fetch(req('/api/review-brief-verify',savedBrief),env);
   assert.equal(verifiedBrief.status,200);
   assert.equal((await verifiedBrief.json()).status,'content_matches');
+  const trustedComparison = await worker.fetch(req('/api/brief-trusted-compare',{content:savedBrief.content,trustedDigest:savedBrief.expectedDigest}),env);
+  assert.equal(trustedComparison.status,200);
+  assert.equal((await trustedComparison.json()).matches,true);
   assert.equal((await worker.fetch(req('/api/review-brief-verify',savedBrief,'bad'),env)).status,401);
   assert.match(responseReport.reviewBriefExport.content, /archive\\-availability/);
   assert.equal(responseReport.reviewBrief.agenda[0].controlId, 'archive-availability');
