@@ -2,7 +2,7 @@
 
 # ProdMind
 
-**An 80-project, evidence-to-execution-and-governance operating system for product teams.**
+**An 81-project, evidence-to-execution-and-governance operating system for product teams.**
 
 [![Connected lifecycle](https://github.com/MadanMohan0537/prodmind/actions/workflows/experiment-data-quality-auditor.yml/badge.svg)](https://github.com/MadanMohan0537/prodmind/actions/workflows/experiment-data-quality-auditor.yml)
 [![Cloudflare Workers](https://img.shields.io/badge/runtime-Cloudflare%20Workers-F38020)](https://developers.cloudflare.com/workers/)
@@ -153,7 +153,7 @@ ProdMind is designed around decisions rather than disconnected demos:
 
 The product should be evaluated by evidence-linked decisions, time saved with review quality preserved, prevented data-quality failures, accepted research plans, monitored outcome coverage, and strategy exceptions resolved. None of these measures should reward automatic shipping or unsupported causal claims.
 
-## The 80 projects
+## The 81 projects
 
 | # | Project | What it contributes | Frontend |
 |---:|---|---|---|
@@ -237,6 +237,7 @@ The product should be evaluated by evidence-linked decisions, time saved with re
 | 78 | [Saved Brief Verification Workspace](roadmap_brief_verifier/) | Authenticated saved-copy verification and upload interface | Connected integrity review |
 | 79 | [Saved Brief Verification Download](roadmap_verification_download/) | Bounded downloadable JSON for direct verifier upload | Connected verification handoff |
 | 80 | [Independently Anchored Brief Comparison](roadmap_trusted_comparison/) | Separate expected-digest input that ignores bundled checksums | Connected trust-anchor comparison |
+| 81 | [Saved Brief Copy Reconciliation](roadmap_copy_reconciliation/) | Bounded labeled-copy comparison against one explicit anchor | Connected copy review |
 
 `.github/` is supporting CI configuration, not a product project.
 
