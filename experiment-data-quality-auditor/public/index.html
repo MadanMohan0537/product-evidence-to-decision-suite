@@ -10,6 +10,12 @@
   <header><a href="/" class="brand">ProdMind <span>Evidence to decisions</span></a><span class="badge">Single-team workspace</span></header>
   <main>
     <section class="panel">
+      <h2>Project 81: Reconcile saved brief copies</h2>
+      <p>Compare up to ten labeled copies against one separately retained checksum. No copy is selected or changed.</p>
+      <form id="brief-copy-reconcile"><label>Copy comparison JSON <input name="file" type="file" accept=".json,application/json" required></label><button>Compare copies</button></form>
+      <pre id="brief-copy-result" aria-live="polite"></pre>
+    </section>
+    <section class="panel">
       <h2>Project 80: Compare with separately retained digest</h2>
       <p>Use a digest from a separate trusted channel. The file's bundled checksum is ignored.</p>
       <form id="trusted-brief-compare"><label>Saved verification JSON <input name="file" type="file" accept=".json,application/json" required></label><label>Separately retained SHA-256 <input name="digest" pattern="[a-f0-9]{64}" maxlength="64" required autocomplete="off"></label><button>Compare exact content</button></form>
