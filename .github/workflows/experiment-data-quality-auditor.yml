@@ -85,6 +85,7 @@ on:
       - 'roadmap_trusted_comparison/**'
       - 'roadmap_copy_reconciliation/**'
       - 'roadmap_copy_variants/**'
+      - 'roadmap_copy_selection/**'
   pull_request:
     paths:
       - 'experiment-data-quality-auditor/**'
@@ -170,6 +171,7 @@ on:
       - 'roadmap_trusted_comparison/**'
       - 'roadmap_copy_reconciliation/**'
       - 'roadmap_copy_variants/**'
+      - 'roadmap_copy_selection/**'
 permissions:
   contents: read
 jobs:

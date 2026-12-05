@@ -27,6 +27,7 @@ import {verifySavedBrief} from '../../roadmap_brief_verifier/src/verifier.js';
 import {compareTrustedBrief} from '../../roadmap_trusted_comparison/src/compare.js';
 import {reconcileCopies} from '../../roadmap_copy_reconciliation/src/reconcile.js';
 import {groupCopyVariants} from '../../roadmap_copy_variants/src/variants.js';
+import {assessCopySelection} from '../../roadmap_copy_selection/src/selection.js';
 import {prepareVerificationDownload} from '../../roadmap_verification_download/src/download.js';
 import {buildLearningMemory, searchLearningMemory} from '../../product_learning_memory/src/memory.js';
 import {calibrateRuns} from '../../decision_calibration_engine/src/calibration.js';
@@ -422,8 +423,9 @@ export default {
       if (url.pathname === '/api/review-brief-verify' && request.method === 'POST') return json(await verifySavedBrief(await body(request)));
       if (url.pathname === '/api/brief-trusted-compare' && request.method === 'POST') return json(await compareTrustedBrief(await body(request)));
       if (url.pathname === '/api/brief-copy-reconcile' && request.method === 'POST') {
-        const comparison = await reconcileCopies(await body(request));
-        return json({...comparison,variantMap:groupCopyVariants(comparison)});
+        const input = await body(request);
+        const comparison = await reconcileCopies(input);
+        return json({...comparison,variantMap:groupCopyVariants(comparison),copySelection:assessCopySelection(comparison,input.selection)});
       }
       if (['/api/prevention-evidence-compare', '/api/prevention-triage', '/api/prevention-ownership', '/api/prevention-handoff', '/api/handoff-escalation', '/api/escalation-responses'].includes(url.pathname) && request.method === 'POST') {
         const {previous, latest, limit, assignments, handoff, routes, responseMonitoring, reviewAssignments, reviewDecisions} = await body(request);

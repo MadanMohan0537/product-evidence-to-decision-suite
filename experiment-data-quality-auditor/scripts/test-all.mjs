@@ -29,6 +29,7 @@ modules.push('roadmap_verification_download');
 modules.push('roadmap_trusted_comparison');
 modules.push('roadmap_copy_reconciliation');
 modules.push('roadmap_copy_variants');
+modules.push('roadmap_copy_selection');
 const testFiles=directory=>readdirSync(directory,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?testFiles(`${directory}/${entry.name}`):(entry.name.endsWith('.test.js')?[`${directory}/${entry.name}`]:[]));
 let failed=false;
 for(const name of modules){
