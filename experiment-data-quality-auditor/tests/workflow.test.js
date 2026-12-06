@@ -512,6 +512,7 @@ test('HTTP complete lifecycle persists learning and survives reopening the store
   assert.equal(copyReport.status,'all_copies_match');
   assert.equal(copyReport.variantMap.distinctVariants,1);
   assert.equal(copyReport.copySelection.status,'selection_pending');
+  assert.equal(copyReport.copyHandoff.status,'handoff_withheld');
   assert.equal((await worker.fetch(req('/api/review-brief-verify',savedBrief,'bad'),env)).status,401);
   assert.match(responseReport.reviewBriefExport.content, /archive\\-availability/);
   assert.equal(responseReport.reviewBrief.agenda[0].controlId, 'archive-availability');
