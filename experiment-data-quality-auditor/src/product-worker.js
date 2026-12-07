@@ -29,6 +29,7 @@ import {reconcileCopies} from '../../roadmap_copy_reconciliation/src/reconcile.j
 import {groupCopyVariants} from '../../roadmap_copy_variants/src/variants.js';
 import {assessCopySelection} from '../../roadmap_copy_selection/src/selection.js';
 import {prepareCopyHandoff} from '../../roadmap_copy_handoff/src/handoff.js';
+import {assessHandoffReceipt} from '../../roadmap_handoff_receipt/src/receipt.js';
 import {prepareVerificationDownload} from '../../roadmap_verification_download/src/download.js';
 import {buildLearningMemory, searchLearningMemory} from '../../product_learning_memory/src/memory.js';
 import {calibrateRuns} from '../../decision_calibration_engine/src/calibration.js';
@@ -427,7 +428,9 @@ export default {
         const input = await body(request);
         const comparison = await reconcileCopies(input);
         const copySelection = assessCopySelection(comparison,input.selection);
-        return json({...comparison,variantMap:groupCopyVariants(comparison),copySelection,copyHandoff:prepareCopyHandoff(copySelection)});
+        const copyHandoff = prepareCopyHandoff(copySelection);
+        return json({...comparison,variantMap:groupCopyVariants(comparison),copySelection,copyHandoff,
+          handoffAcknowledgment:assessHandoffReceipt(copyHandoff,input.handoffReceipt)});
       }
       if (['/api/prevention-evidence-compare', '/api/prevention-triage', '/api/prevention-ownership', '/api/prevention-handoff', '/api/handoff-escalation', '/api/escalation-responses'].includes(url.pathname) && request.method === 'POST') {
         const {previous, latest, limit, assignments, handoff, routes, responseMonitoring, reviewAssignments, reviewDecisions} = await body(request);
