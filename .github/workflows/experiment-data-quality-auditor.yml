@@ -88,6 +88,7 @@ on:
       - 'roadmap_copy_selection/**'
       - 'roadmap_copy_handoff/**'
       - 'roadmap_handoff_receipt/**'
+      - 'roadmap_copy_readiness/**'
   pull_request:
     paths:
       - 'experiment-data-quality-auditor/**'
@@ -176,6 +177,7 @@ on:
       - 'roadmap_copy_selection/**'
       - 'roadmap_copy_handoff/**'
       - 'roadmap_handoff_receipt/**'
+      - 'roadmap_copy_readiness/**'
 permissions:
   contents: read
 jobs:
