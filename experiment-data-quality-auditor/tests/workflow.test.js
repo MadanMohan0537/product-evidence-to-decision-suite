@@ -515,6 +515,8 @@ test('HTTP complete lifecycle persists learning and survives reopening the store
   assert.equal(copyReport.copyHandoff.status,'handoff_withheld');
   assert.equal(copyReport.handoffAcknowledgment.status,'handoff_unavailable');
   assert.equal(copyReport.copyReadiness.status,'review_incomplete');
+  assert.equal(copyReport.reviewNextActions.status,'human_followup_required');
+  assert.ok(copyReport.reviewNextActions.tasks.length > 0);
   assert.ok(copyReport.copyReadiness.blockers.includes('recipient_receipt_required'));
   assert.equal((await worker.fetch(req('/api/review-brief-verify',savedBrief,'bad'),env)).status,401);
   assert.match(responseReport.reviewBriefExport.content, /archive\\-availability/);
