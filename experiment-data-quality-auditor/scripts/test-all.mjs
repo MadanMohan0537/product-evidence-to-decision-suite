@@ -34,6 +34,7 @@ modules.push('roadmap_copy_handoff');
 modules.push('roadmap_handoff_receipt');
 modules.push('roadmap_copy_readiness');
 modules.push('roadmap_review_next_actions');
+modules.push('roadmap_action_ownership');
 const testFiles=directory=>readdirSync(directory,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?testFiles(`${directory}/${entry.name}`):(entry.name.endsWith('.test.js')?[`${directory}/${entry.name}`]:[]));
 let failed=false;
 for(const name of modules){
