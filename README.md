@@ -2,7 +2,7 @@
 
 # ProdMind
 
-**An 87-project, evidence-to-execution-and-governance operating system for product teams.**
+**An 88-project, evidence-to-execution-and-governance operating system for product teams.**
 
 [![Connected lifecycle](https://github.com/MadanMohan0537/prodmind/actions/workflows/experiment-data-quality-auditor.yml/badge.svg)](https://github.com/MadanMohan0537/prodmind/actions/workflows/experiment-data-quality-auditor.yml)
 [![Cloudflare Workers](https://img.shields.io/badge/runtime-Cloudflare%20Workers-F38020)](https://developers.cloudflare.com/workers/)
@@ -153,7 +153,7 @@ ProdMind is designed around decisions rather than disconnected demos:
 
 The product should be evaluated by evidence-linked decisions, time saved with review quality preserved, prevented data-quality failures, accepted research plans, monitored outcome coverage, and strategy exceptions resolved. None of these measures should reward automatic shipping or unsupported causal claims.
 
-## The 87 projects
+## The 88 projects
 
 | # | Project | What it contributes | Frontend |
 |---:|---|---|---|
@@ -244,6 +244,7 @@ The product should be evaluated by evidence-linked decisions, time saved with re
 | 85 | [Selected Copy Handoff Receipt](roadmap_handoff_receipt/) | Exact-copy recipient acknowledgment declarations | Connected handoff follow-through |
 | 86 | [Copy Review Readiness Summary](roadmap_copy_readiness/) | Consolidated comparison, selection, handoff and receipt blockers | Connected declared-workflow completeness |
 | 87 | [Copy Review Next-Action Planner](roadmap_review_next_actions/) | Explicit human next steps for every missing review gate | Connected review guidance |
+| 88 | [Copy Review Action Ownership](roadmap_action_ownership/) | Explicit owners and tracking for current missing review steps | Connected follow-up responsibility |
 
 `.github/` is supporting CI configuration, not a product project.
 

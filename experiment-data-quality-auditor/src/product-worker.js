@@ -32,6 +32,7 @@ import {prepareCopyHandoff} from '../../roadmap_copy_handoff/src/handoff.js';
 import {assessHandoffReceipt} from '../../roadmap_handoff_receipt/src/receipt.js';
 import {assessCopyReadiness} from '../../roadmap_copy_readiness/src/readiness.js';
 import {planReviewNextActions} from '../../roadmap_review_next_actions/src/actions.js';
+import {assignReviewActions} from '../../roadmap_action_ownership/src/ownership.js';
 import {prepareVerificationDownload} from '../../roadmap_verification_download/src/download.js';
 import {buildLearningMemory, searchLearningMemory} from '../../product_learning_memory/src/memory.js';
 import {calibrateRuns} from '../../decision_calibration_engine/src/calibration.js';
@@ -433,8 +434,9 @@ export default {
         const copyHandoff = prepareCopyHandoff(copySelection);
         const handoffAcknowledgment = assessHandoffReceipt(copyHandoff,input.handoffReceipt);
         const copyReadiness = assessCopyReadiness(comparison,copySelection,copyHandoff,handoffAcknowledgment);
+        const reviewNextActions = planReviewNextActions(copyReadiness);
         return json({...comparison,variantMap:groupCopyVariants(comparison),copySelection,copyHandoff,
-          handoffAcknowledgment,copyReadiness,reviewNextActions:planReviewNextActions(copyReadiness)});
+          handoffAcknowledgment,copyReadiness,reviewNextActions,actionOwnership:assignReviewActions(reviewNextActions,input.actionAssignments)});
       }
       if (['/api/prevention-evidence-compare', '/api/prevention-triage', '/api/prevention-ownership', '/api/prevention-handoff', '/api/handoff-escalation', '/api/escalation-responses'].includes(url.pathname) && request.method === 'POST') {
         const {previous, latest, limit, assignments, handoff, routes, responseMonitoring, reviewAssignments, reviewDecisions} = await body(request);
