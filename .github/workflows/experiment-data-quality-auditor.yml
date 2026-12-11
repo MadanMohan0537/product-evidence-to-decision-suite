@@ -91,6 +91,7 @@ on:
       - 'roadmap_copy_readiness/**'
       - 'roadmap_review_next_actions/**'
       - 'roadmap_action_ownership/**'
+      - 'roadmap_action_deadlines/**'
   pull_request:
     paths:
       - 'experiment-data-quality-auditor/**'
@@ -182,6 +183,7 @@ on:
       - 'roadmap_copy_readiness/**'
       - 'roadmap_review_next_actions/**'
       - 'roadmap_action_ownership/**'
+      - 'roadmap_action_deadlines/**'
 permissions:
   contents: read
 jobs:
