@@ -518,6 +518,7 @@ test('HTTP complete lifecycle persists learning and survives reopening the store
   assert.equal(copyReport.reviewNextActions.status,'human_followup_required');
   assert.equal(copyReport.actionOwnership.status,'action_ownership_incomplete');
   assert.equal(copyReport.actionDeadlines.status,'deadline_policy_missing');
+  assert.equal(copyReport.actionTriage.timingPolicyMissing,true);
   assert.ok(copyReport.reviewNextActions.tasks.length > 0);
   assert.ok(copyReport.copyReadiness.blockers.includes('recipient_receipt_required'));
   assert.equal((await worker.fetch(req('/api/review-brief-verify',savedBrief,'bad'),env)).status,401);
