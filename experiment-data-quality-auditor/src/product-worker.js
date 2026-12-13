@@ -35,6 +35,7 @@ import {planReviewNextActions} from '../../roadmap_review_next_actions/src/actio
 import {assignReviewActions} from '../../roadmap_action_ownership/src/ownership.js';
 import {assessActionDeadlines} from '../../roadmap_action_deadlines/src/deadlines.js';
 import {triageActionTiming} from '../../roadmap_action_triage/src/triage.js';
+import {buildFollowupBrief} from '../../roadmap_followup_brief/src/brief.js';
 import {prepareVerificationDownload} from '../../roadmap_verification_download/src/download.js';
 import {buildLearningMemory, searchLearningMemory} from '../../product_learning_memory/src/memory.js';
 import {calibrateRuns} from '../../decision_calibration_engine/src/calibration.js';
@@ -439,8 +440,9 @@ export default {
         const reviewNextActions = planReviewNextActions(copyReadiness);
         const actionOwnership = assignReviewActions(reviewNextActions,input.actionAssignments);
         const actionDeadlines = assessActionDeadlines(actionOwnership,input.actionTiming);
+        const actionTriage = triageActionTiming(actionDeadlines);
         return json({...comparison,variantMap:groupCopyVariants(comparison),copySelection,copyHandoff,
-          handoffAcknowledgment,copyReadiness,reviewNextActions,actionOwnership,actionDeadlines,actionTriage:triageActionTiming(actionDeadlines)});
+          handoffAcknowledgment,copyReadiness,reviewNextActions,actionOwnership,actionDeadlines,actionTriage,followupBrief:buildFollowupBrief(actionTriage)});
       }
       if (['/api/prevention-evidence-compare', '/api/prevention-triage', '/api/prevention-ownership', '/api/prevention-handoff', '/api/handoff-escalation', '/api/escalation-responses'].includes(url.pathname) && request.method === 'POST') {
         const {previous, latest, limit, assignments, handoff, routes, responseMonitoring, reviewAssignments, reviewDecisions} = await body(request);

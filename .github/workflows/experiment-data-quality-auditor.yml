@@ -93,6 +93,7 @@ on:
       - 'roadmap_action_ownership/**'
       - 'roadmap_action_deadlines/**'
       - 'roadmap_action_triage/**'
+      - 'roadmap_followup_brief/**'
   pull_request:
     paths:
       - 'experiment-data-quality-auditor/**'
@@ -186,6 +187,7 @@ on:
       - 'roadmap_action_ownership/**'
       - 'roadmap_action_deadlines/**'
       - 'roadmap_action_triage/**'
+      - 'roadmap_followup_brief/**'
 permissions:
   contents: read
 jobs:
