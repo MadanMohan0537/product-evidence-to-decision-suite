@@ -94,6 +94,7 @@ on:
       - 'roadmap_action_deadlines/**'
       - 'roadmap_action_triage/**'
       - 'roadmap_followup_brief/**'
+      - 'roadmap_timing_coverage/**'
   pull_request:
     paths:
       - 'experiment-data-quality-auditor/**'
@@ -188,6 +189,7 @@ on:
       - 'roadmap_action_deadlines/**'
       - 'roadmap_action_triage/**'
       - 'roadmap_followup_brief/**'
+      - 'roadmap_timing_coverage/**'
 permissions:
   contents: read
 jobs:
