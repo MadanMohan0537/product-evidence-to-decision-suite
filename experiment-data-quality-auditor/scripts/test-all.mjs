@@ -39,6 +39,7 @@ modules.push('roadmap_action_deadlines');
 modules.push('roadmap_action_triage');
 modules.push('roadmap_followup_brief');
 modules.push('roadmap_timing_coverage');
+modules.push('roadmap_action_acceptance');
 const testFiles=directory=>readdirSync(directory,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?testFiles(`${directory}/${entry.name}`):(entry.name.endsWith('.test.js')?[`${directory}/${entry.name}`]:[]));
 let failed=false;
 for(const name of modules){
