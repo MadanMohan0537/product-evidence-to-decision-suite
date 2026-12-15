@@ -2,7 +2,7 @@
 
 # ProdMind
 
-**A 92-project, evidence-to-execution-and-governance operating system for product teams.**
+**A 93-project, evidence-to-execution-and-governance operating system for product teams.**
 
 [![Connected lifecycle](https://github.com/MadanMohan0537/prodmind/actions/workflows/experiment-data-quality-auditor.yml/badge.svg)](https://github.com/MadanMohan0537/prodmind/actions/workflows/experiment-data-quality-auditor.yml)
 [![Cloudflare Workers](https://img.shields.io/badge/runtime-Cloudflare%20Workers-F38020)](https://developers.cloudflare.com/workers/)
@@ -153,7 +153,7 @@ ProdMind is designed around decisions rather than disconnected demos:
 
 The product should be evaluated by evidence-linked decisions, time saved with review quality preserved, prevented data-quality failures, accepted research plans, monitored outcome coverage, and strategy exceptions resolved. None of these measures should reward automatic shipping or unsupported causal claims.
 
-## The 92 projects
+## The 93 projects
 
 | # | Project | What it contributes | Frontend |
 |---:|---|---|---|
@@ -249,6 +249,7 @@ The product should be evaluated by evidence-linked decisions, time saved with re
 | 90 | [Copy Review Timing Triage](roadmap_action_triage/) | Stable timing-gap queue with explicit human next actions | Connected timing follow-up |
 | 91 | [Owner-Focused Review Follow-up Brief](roadmap_followup_brief/) | Owner-grouped timing gaps with unassigned work retained | Connected follow-up preparation |
 | 92 | [Review Timing Coverage Summary](roadmap_timing_coverage/) | Denominator-aware date coverage and overdue share | Connected timing visibility |
+| 93 | [Review Action Acceptance Check](roadmap_action_acceptance/) | Exact-assignment acceptance declarations and pending follow-up | Connected responsibility acknowledgment |
 
 `.github/` is supporting CI configuration, not a product project.
 
